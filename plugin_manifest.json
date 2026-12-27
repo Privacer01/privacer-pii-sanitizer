@@ -1,0 +1,84 @@
+{
+  "name": "privacer-pii-sanitizer",
+  "display_name": "Privacer PII Sanitizer",
+  "version": "1.0.0",
+  "description": "Sanitize sensitive personal data (emails, phone numbers, names, SSNs, credit cards, IPs) in text before it reaches an upstream LLM, replacing each match with a <TYPE_N> token, and restore the original values afterwards.",
+  "author": "Privacer",
+  "license": "MIT",
+  "entry_point": "sanitizer_plugin.py",
+  "min_hermes_version": "0.1.0",
+  "tools": [
+    {
+      "name": "sanitize_pii",
+      "description": "Replace PII (emails, phones, names, SSNs, credit cards, IPs) in the given text with <TYPE_N> tokens and return the sanitized string.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "text": {
+            "type": "string",
+            "description": "The raw text to sanitize."
+          }
+        },
+        "required": [
+          "text"
+        ]
+      }
+    },
+    {
+      "name": "sanitize_pii_with_map",
+      "description": "Sanitize PII in the given text and return both the sanitized text and a token->original mapping so values can be restored later.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "text": {
+            "type": "string",
+            "description": "The raw text to sanitize."
+          }
+        },
+        "required": [
+          "text"
+        ]
+      }
+    },
+    {
+      "name": "desanitize_pii",
+      "description": "Restore original PII values into a sanitized text using a token->original mapping.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "text": {
+            "type": "string",
+            "description": "The sanitized text."
+          },
+          "mapping": {
+            "type": "array",
+            "items": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "description": "[token, original] pair"
+            },
+            "description": "List of [token, original] pairs from sanitize_pii_with_map."
+          }
+        },
+        "required": [
+          "text",
+          "mapping"
+        ]
+      }
+    }
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Privacer01/privacer-pii-sanitizer"
+  },
+  "keywords": [
+    "pii",
+    "sanitization",
+    "privacy",
+    "redaction",
+    "llm",
+    "security"
+  ]
+}
