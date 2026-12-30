@@ -1,6 +1,6 @@
 <!-- [BSP Meta] When editing this file, follow version-control procedures in dev.md (section 5, Version Control). -->
 <!-- version-control-id: cc8e83 -->
-<!-- Version: 2 -->
+<!-- Version: 3 -->
 
 # Privacer PII Sanitizer (Hermes plugin)
 
@@ -27,32 +27,42 @@ plaintext.
 
 ## Installation
 
-1. Copy `sanitizer_plugin.py` and `sanitizer_core.py` into your Hermes
-   `plugins/` directory (or install via the plugin catalog).
-2. Ensure the plugin is enabled in your Hermes agent config.
-3. The three tools become available to the agent.
+Install from the Hermes plugin catalog by name:
+
+```bash
+hermes plugins install privacer-pii-sanitizer
+```
+
+Or install from source (clone this repo into your Hermes `plugins/`
+directory and enable the plugin). The three tools become available to the
+agent.
 
 ## Example
 
 ```python
-from sanitizer_plugin import sanitize_pii, sanitize_pii_with_map, desanitize_pii
+# When installed as a Hermes plugin, the tools are called by the agent
+# through the registered toolset; the underlying handlers live in tools.py.
+
+from privacer_pii_sanitizer import sanitizer_core
 
 text = "Contact John at john.doe@example.com or 555-123-4567."
 
-clean = sanitize_pii(text)
+clean = sanitizer_core.sanitize(text)
 # "<NAME_1> at <EMAIL_1> or <PHONE_1>."
 
-clean, mapping = sanitize_pii_with_map(text)
-restored = desanitize_pii(clean, mapping)  # == text
+clean, mapping = sanitizer_core.sanitize_with_map(text)
+restored = sanitizer_core.desanitize(clean, mapping)  # == text
 ```
 
 ## Files
 
 | File | Purpose |
 |---|---|
-| `sanitizer_plugin.py` | Hermes plugin entry + tools. |
+| `plugin.yaml` | Native Hermes plugin manifest (name, version, provided tools). |
+| `__init__.py` | Hermes plugin registration (`register(ctx)` wires tools). |
+| `schemas.py` | Tool JSON-schemas the LLM reads. |
+| `tools.py` | Tool handlers that call the shared engine. |
 | `sanitizer_core.py` | Shared sanitization engine (rules + tokeniser). |
-| `plugin_manifest.json` | Plugin manifest for catalog listing. |
 | `LICENSE` | MIT license. |
 
 ## License

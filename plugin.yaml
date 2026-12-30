@@ -1,0 +1,7 @@
+name: privacer-pii-sanitizer
+version: 1.0.0
+description: "Sanitize sensitive personal data (emails, phone numbers, names, SSNs, credit cards, IPs) in text before it reaches an upstream LLM, replacing each match with a <TYPE_N> token, and restore the original values afterwards."
+provides_tools:
+  - sanitize_pii
+  - sanitize_pii_with_map
+  - desanitize_pii
