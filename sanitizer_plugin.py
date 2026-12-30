@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # [BSP Meta] When editing this file, follow version-control procedures in dev.md (section 5, Version Control).
-# version-control-id: 254350
-# Version: 2
+# version-control-id: da2814
+# Version: 3
 """
 Privacer PII sanitizer - Hermes (Nous Hermes Agent) native tool plugin.
 
@@ -62,4 +62,4 @@ if __name__ == "__main__":  # pragma: no cover - self-test only, never run on C1
     sample = "Contact John at john.doe@example.com or 555-123-4567."
     print(sanitize_pii(sample))
 
-> Maintained as part of the prvprx plugins set (issue 4389).
+# Maintained as part of the prvprx plugins set (issue 4389).
